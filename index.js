@@ -76,6 +76,25 @@ function removeShortsFromAccounts(display) {
         const currentIndex = getTabElements().findIndex(el => el === currentTabElement);
         tabGroupShapeSlider.style.transform = `translateX(${Math.round(72.3 * currentIndex)}px)`;
     }
+
+    const shortsViewModel =  document.querySelectorAll("ytm-shorts-lockup-view-model-v2");
+    if (shortsViewModel?.length) {
+        shortsViewModel.forEach(el => {
+            const container = el.closest("div#items");
+            const parent = el.closest("ytd-item-section-renderer");
+            if (display === "none") {
+                el.classList.add("antiShorts");
+            } else {
+                el.classList.remove("antiShorts")
+                if (parent.classList.contains("antiShorts")) {
+                    parent.classList.remove("antiShorts")
+                }
+            }
+            if ([...container.children].every(i => i.classList.contains("antiShorts")) === true) {
+                parent.classList.add("antiShorts")
+            }
+        })
+    }
 }
 
 function removeShortsFromHomePage(display) {
