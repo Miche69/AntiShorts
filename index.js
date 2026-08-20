@@ -1,19 +1,31 @@
 function removeShortsFromSearch(display) {
-    /*
-    document.querySelectorAll(".ytChipShapeOnlyTextPadding").forEach(el => {
-        if (el.innerText === "Shorts") {
-            let parent = el.parentNode.parentNode.parentNode.parentNode;
-            parent.style.display = display;
-        }
-    });
-    document.querySelectorAll("div.ytd-video-renderer:has(a.yt-simple-endpoint[href*='/shorts/'])").forEach(el => {
-        el.style.setProperty("display", `${display}`, "important");
-    })
-    document.querySelectorAll(".ytGridShelfViewModelHost").forEach(el => {
-        el.style.setProperty("display", `${display}`, "important");
-    })
-     */
+    const ytdVideoRendererElements = document.querySelectorAll("div.ytd-video-renderer:has(a.yt-simple-endpoint[href*='/shorts/'])")
+    const ytGridShelfViewModelHost = document.querySelectorAll(".ytGridShelfViewModelHost")
 
+    if (ytdVideoRendererElements.length > 0) {
+        ytdVideoRendererElements.forEach(el => {
+            el.style.setProperty("display", `${display}`, "important");
+        })
+    }
+    if (ytGridShelfViewModelHost.length > 0) {
+        ytGridShelfViewModelHost.forEach(el => {
+            el.style.setProperty("display", `${display}`, "important");
+        })
+    }
+
+    const ytChipShapeOnlyTextPaddingElements = document.querySelectorAll(".ytChipShapeOnlyTextPadding");
+    if (ytChipShapeOnlyTextPaddingElements?.length) {
+        ytChipShapeOnlyTextPaddingElements.forEach(el => {
+            if (el.innerText === "Shorts") {
+                let parent = el.parentNode.parentNode.parentNode.parentNode;
+                if (parent) {
+                    parent.style.setProperty("display", `${display}`, "important");
+                }
+            }
+        });
+    }
+
+    /*
     if (!window.location.href.includes("/results")) return;
     const url = new URL(window.location.href);
     const hasFilter = url.searchParams.get("sp") === "EgIQAQ%3D%3D";
@@ -25,6 +37,7 @@ function removeShortsFromSearch(display) {
         url.searchParams.delete("sp");
         window.location.replace(url.toString());
     }
+     */
 }
 
 
@@ -113,13 +126,6 @@ chrome.storage.sync.get(["ShortsNavigation", "ShortsHomepage", "ShortsSearch", "
 });
 
 function removeShorts() {
-    if (window.location.pathname.startsWith("/shorts/")) {
-        if (history.length > 1) {
-            window.history.go(-1);
-        } else {
-            window.location.href = "https://www.youtube.com";
-        }
-    }
     removeShortsFromNavigation(Shorts_Navigation)
     removeShortsFromSearch(Shorts_Search)
     removeShortsFromAccounts(Shorts_Accounts)
